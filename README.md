@@ -32,8 +32,20 @@ Java, Spring Boot, Spring AI and Model Context Protocol (MCP).
 The application will expose shared business functionality
 through traditional REST APIs and MCP tools.
 
-Business logic remains independent of the communication
-protocol and AI provider.
+    REST API (planned)     MCP tools (planned)
+             |                    |
+             +---------+----------+
+                       |
+                  HotelService
+                       |
+                 HotelRepository
+                       |
+             InMemoryHotelRepository
+                       |
+                Immutable catalogue
+
+Business logic remains independent of communication
+protocols, persistence implementations and AI providers.
 
 ## Current functionality
 
@@ -43,7 +55,26 @@ protocol and AI provider.
 - Domain validation using compact record constructors.
 - Monetary values represented using BigDecimal and Currency.
 - Immutable catalogue of five fictional hotels.
-- Automated domain and application tests.
+- Repository abstraction and in-memory implementation.
+- Constructor-based dependency injection.
+- Hotel discovery business service.
+- Case-insensitive country and city search.
+- Partial destination matching.
+- Hotel lookup using Optional.
+- Unit, Mockito, web slice and Spring integration tests.
+
+## Business operations
+
+HotelService currently supports:
+
+| Method | Description |
+|--------|-------------|
+| findAll() | Retrieve all hotels |
+| search(destination) | Search by country or city |
+| findById(id) | Retrieve a hotel by ID |
+
+Hotel operations are currently available at the Java service
+layer. REST and MCP adapters will be introduced later.
 
 ## Sample hotels
 
@@ -85,6 +116,18 @@ curl -i http://127.0.0.1:8080/api/health
 mvn -Dtest=HotelTest,SampleHotelsTest test
 ```
 
+## Run repository and service tests
+
+```bash
+mvn -Dtest=InMemoryHotelRepositoryTest,HotelServiceTest test
+```
+
+## Run service integration tests
+
+```bash
+mvn -Dtest=HotelServiceIntegrationTest test
+```
+
 ## Run the standalone JAR
 
 ```bash
@@ -92,11 +135,22 @@ mvn clean package
 java -jar target/aurora-hotels-0.0.1-SNAPSHOT.jar
 ```
 
+## Engineering principles
+
+- Immutable domain objects.
+- Stateless business services.
+- Constructor-based dependency injection.
+- Depend on abstractions rather than implementations.
+- Explicit representation of missing values using Optional.
+- Keep business logic independent of REST and MCP.
+- Prefer simple implementations over premature optimization.
+- Test behaviour at the lowest practical level.
+
 ## Project roadmap
 
 - [x] Phase 1 - Spring Boot foundation
 - [x] Phase 2 - Hotel domain model
-- [ ] Phase 3 - Repository and service
+- [x] Phase 3 - Repository and service
 - [ ] Phase 4 - Hotel REST API
 - [ ] Phase 5 - Automated testing
 - [ ] Phase 6 - First MCP server
@@ -125,6 +179,7 @@ Every completed phase must:
 |---------|-------------|
 | v0.1.0 | Spring Boot foundation |
 | v0.2.0 | Immutable hotel domain model |
+| v0.3.0 | Repository and business service |
 
 ## Disclaimer
 
