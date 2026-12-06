@@ -20,6 +20,7 @@ Java, Spring Boot, Spring AI and Model Context Protocol (MCP).
 - Maven
 - Spring MVC
 - JUnit 5
+- AssertJ
 - Mockito
 - Spring AI (planned)
 - Model Context Protocol (planned)
@@ -28,11 +29,31 @@ Java, Spring Boot, Spring AI and Model Context Protocol (MCP).
 
 ## Architecture
 
-The application exposes shared business functionality through
-traditional REST APIs and MCP tools.
+The application will expose shared business functionality
+through traditional REST APIs and MCP tools.
 
 Business logic remains independent of the communication
 protocol and AI provider.
+
+## Current functionality
+
+- Spring Boot application with embedded Tomcat.
+- REST application health endpoint.
+- Immutable Hotel domain model.
+- Domain validation using compact record constructors.
+- Monetary values represented using BigDecimal and Currency.
+- Immutable catalogue of five fictional hotels.
+- Automated domain and application tests.
+
+## Sample hotels
+
+| ID | Hotel | Country | City | Nightly rate |
+|----|-------|---------|------|--------------|
+| H001 | Aurora Bali | Indonesia | Ubud | 350 USD |
+| H002 | Aurora Phuket | Thailand | Phuket | 280 USD |
+| H003 | Aurora Bangkok | Thailand | Bangkok | 210 USD |
+| H004 | Aurora Tokyo | Japan | Tokyo | 420 USD |
+| H005 | Aurora Alps | Switzerland | Zermatt | 550 USD |
 
 ## Prerequisites
 
@@ -58,6 +79,12 @@ mvn spring-boot:run
 curl -i http://127.0.0.1:8080/api/health
 ```
 
+## Run domain tests
+
+```bash
+mvn -Dtest=HotelTest,SampleHotelsTest test
+```
+
 ## Run the standalone JAR
 
 ```bash
@@ -68,7 +95,7 @@ java -jar target/aurora-hotels-0.0.1-SNAPSHOT.jar
 ## Project roadmap
 
 - [x] Phase 1 - Spring Boot foundation
-- [ ] Phase 2 - Hotel domain model
+- [x] Phase 2 - Hotel domain model
 - [ ] Phase 3 - Repository and service
 - [ ] Phase 4 - Hotel REST API
 - [ ] Phase 5 - Automated testing
@@ -91,6 +118,13 @@ Every completed phase must:
 3. Be manually verified where applicable.
 4. Be committed and pushed to GitHub.
 5. Have a corresponding Git milestone tag.
+
+## Milestones
+
+| Version | Description |
+|---------|-------------|
+| v0.1.0 | Spring Boot foundation |
+| v0.2.0 | Immutable hotel domain model |
 
 ## Disclaimer
 
