@@ -1,0 +1,15 @@
+# Maven build output
+target/
+# macOS metadata
+.DS_Store
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+# Local secrets
+.env
+.env.*
+# Logs and crash reports
+*.log
+hs_err_pid*
+replay_pid*
